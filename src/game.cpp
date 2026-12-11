@@ -2,5 +2,12 @@
 
 void update(Game& game)
 {
-    (void)game;
+    move_snake(game.snake);
+    if (collides_with_itself(game.snake))
+    {
+        game.running = false;
+    }
+
+
+    // + murs et nourriture
 }

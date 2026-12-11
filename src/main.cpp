@@ -2,17 +2,17 @@
 #include <iostream>
 #include <thread>
 #include <terminal_ctrl.hpp>
-#include "position.hpp"
 
 #include "game.hpp"
 #include "render.hpp"
+#include "snake.cpp"
 
 Board menu()
 {
     std::cout << "Bienvenue dans le jeu du Snake\nChoisissez la taille du plateau :" << std::endl;
     std::cout << "1. Petit (15x15)\n2. Moyen (20x20)\n3. Grand (30x20)" << std::endl;
     int grid_size{0};
-    // FAIRE VERIF POUR ENTREE
+    // TODO : FAIRE VERIF POUR ENTREE
     std::cin >> grid_size;
 
     Board new_board{};
@@ -38,6 +38,7 @@ int main()
 {
     Game game{};
     game.board = menu();
+    game.snake = make_snake({game.board.width / 2, game.board.height / 2}, 3);
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode{};
@@ -61,6 +62,7 @@ int main()
         render(game);
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
+        // TODO : attention je crois que le toche echap ne fonctionne plus
         while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
         {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE)
@@ -70,7 +72,7 @@ int main()
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(200));
     }
 
     terminal_ctrl::restore_default_attributes();

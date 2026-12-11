@@ -1,11 +1,10 @@
 #include "render.hpp"
-
 #include <iostream>
 #include <string>
 #include <vector>
 #include <terminal_ctrl.hpp>
 
-void render(Game const& game)
+void render(Game const &game)
 {
     std::string frame{"Snake\nAppuyez sur Echap pour quitter\n"};
 
@@ -13,6 +12,14 @@ void render(Game const& game)
     int const h{game.board.height + 2};
     std::vector<std::string> grid(h, std::string(w, ' '));
 
+    for (Position const &p : game.snake.body)
+    {
+        grid[p.y + 1][p.x + 1] = 'o';
+    }
+    Position const snake_head{head(game.snake)};
+    grid[snake_head.y + 1][snake_head.x + 1] = 'O';
+
+    // TODO : détecter que ce sont des murs
     for (int i = 0; i < h; i++)
     {
         for (int j = 0; j < w; j++)
@@ -24,7 +31,7 @@ void render(Game const& game)
         }
     }
 
-    for (std::string const& line : grid)
+    for (std::string const &line : grid)
     {
         frame += line;
         frame += '\n';
