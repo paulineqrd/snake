@@ -13,7 +13,7 @@ struct Snake
 {
     std::vector<Position> body;
     Direction direction;
-    int score;
+    int score{0};
 };
 
 Snake make_snake(Position start, int initial_size);

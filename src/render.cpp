@@ -6,7 +6,7 @@
 
 void render(Game const &game)
 {
-    std::string frame{"Snake\nAppuyez sur Echap pour quitter\n"};
+    std::string frame{"Snake\nAppuyez sur Echap pour quitter\n Score : " + std::to_string(game.snake.score) + "\n"};
 
     int const w{game.board.width + 2};
     int const h{game.board.height + 2};
@@ -18,8 +18,9 @@ void render(Game const &game)
     }
     Position const snake_head{head(game.snake)};
     grid[snake_head.y + 1][snake_head.x + 1] = 'O';
+    
+    grid[game.food.y + 1][game.food.x + 1] = '.';
 
-    // TODO : détecter que ce sont des murs
     for (int i = 0; i < h; i++)
     {
         for (int j = 0; j < w; j++)

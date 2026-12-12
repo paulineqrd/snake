@@ -12,6 +12,8 @@ struct Game
     Board board{};
     Snake snake{};
     bool running{true};
+    Position food{};
 };
 
 void update(Game& game);
+void spawn_food(Game& game);

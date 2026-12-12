@@ -39,6 +39,7 @@ int main()
     Game game{};
     game.board = menu();
     game.snake = make_snake({game.board.width / 2, game.board.height / 2}, 3);
+    spawn_food(game);
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode{};
@@ -62,7 +63,7 @@ int main()
         render(game);
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
-        // TODO : attention je crois que le toche echap ne fonctionne plus
+        // TODO : attention je crois que le touche echap ne fonctionne plus pendant le jeu
         while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
         {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE)
