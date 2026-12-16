@@ -1,29 +1,38 @@
 #include "game.hpp"
 #include <cstdlib>
+#include <iostream>
+#include <terminal_ctrl.hpp>
 
 bool is_inside(Board const &board, Position p)
 {
-    return p.x >= 0 && p.x < board.width && p.y >= 0 && p.y < board.height;
+    return p.x >= 0 && p.x <= board.width && p.y >= 0 && p.y <= board.height;
 }
 
 void update(Game &game)
 {
+    Position const next{next_head_position(game.snake)};
+
     if (!is_inside(game.board, next_head_position(game.snake)))
     {
         game.running = false;
+        finish_game(game);
         return;
     }
 
-    move_snake(game.snake);
     if (collides_with_itself(game.snake))
     {
         game.running = false;
-    };
+        finish_game(game);
+        return;
+    }
 
-    Position const snake_head = head(game.snake);
+    bool const grow = (next.x == game.food.x && next.y == game.food.y);
 
-    if (snake_head.x == game.food.x && snake_head.y == game.food.y)
+    move_snake(game.snake, grow);
+
+    if (grow)
     {
+        game.snake.score += 10;
         spawn_food(game);
     }
 }
@@ -44,7 +53,6 @@ void spawn_food(Game &game)
             if (p.x == food_position.x && p.y == food_position.y)
             {
                 collides_with_snake = true;
-                game.snake.score += 10;
                 break;
             }
         }
@@ -55,4 +63,11 @@ void spawn_food(Game &game)
         }
     }
     game.food = food_position;
+}
+
+void finish_game(Game const &game)
+{
+    terminal_ctrl::clear_screen();
+    terminal_ctrl::set_cursor_position(1, 1);
+    std::cout << "Game Over! Votre score est : " << game.snake.score << std::endl;
 }

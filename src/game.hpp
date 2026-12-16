@@ -17,3 +17,4 @@ struct Game
 
 void update(Game& game);
 void spawn_food(Game& game);
+void finish_game(Game const& game);

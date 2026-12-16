@@ -38,7 +38,7 @@ int main()
 {
     Game game{};
     game.board = menu();
-    game.snake = make_snake({game.board.width / 2, game.board.height / 2}, 3);
+    game.snake = make_snake({game.board.width / 2, game.board.height / 2}, 6);
     spawn_food(game);
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
