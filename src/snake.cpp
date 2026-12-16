@@ -46,7 +46,6 @@ Position next_head_position(Snake const &snake)
 void move_snake(Snake &snake, bool grow)
 {
     std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()};
-
     switch (key.value_or(terminal_ctrl::KeyCode::UNKNOWN))
     {
     case terminal_ctrl::KeyCode::KEY_UP:
@@ -67,7 +66,7 @@ void move_snake(Snake &snake, bool grow)
 
     Position const next{next_head_position(snake)};
 
-    if (grow)
+    if (grow && (snake.modifier.name != "freeze" && !snake.modifier.isActive))
     {
         snake.body.push_back(snake.body.back());
     }

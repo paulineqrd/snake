@@ -7,39 +7,55 @@
 #include "render.hpp"
 #include "snake.cpp"
 
+void show_rules();
+
 Board menu()
 {
-    std::cout << "Bienvenue dans le jeu du Snake\nChoisissez la taille du plateau :" << std::endl;
-    std::cout << "1. Petit (15x15)\n2. Moyen (20x20)\n3. Grand (30x20)" << std::endl;
-    int grid_size{0};
-    // TODO : FAIRE VERIF POUR ENTREE
-    std::cin >> grid_size;
+    std::cout << "Bienvenue dans le jeu du Snake\nQue voulez-vous faire ?" << std::endl;
+    std::cout << "1. JOUER\n2. Lire les regles" << std::endl;
+    int choice{1};
+    std::cin >> choice;
 
-    Board new_board{};
-    switch (grid_size)
+    if (choice == 1)
     {
-    case 1:
-        new_board = {15, 15};
-        break;
-    case 2:
-        new_board = {20, 20};
-        break;
-    case 3:
-        new_board = {30, 20};
-        break;
-    default:
-        break;
+        std::cout << "Choisissez la taille du plateau :\n1. Petit (15x15)\n2. Moyen (20x20)\n3. Grand (30x20)" << std::endl;
+        int grid_size{0};
+        // TODO : FAIRE VERIF POUR ENTREE
+        std::cin >> grid_size;
+
+        Board new_board{};
+        switch (grid_size)
+        {
+        case 1:
+            new_board = {15, 15};
+            break;
+        case 2:
+            new_board = {20, 20};
+            break;
+        case 3:
+            new_board = {30, 20};
+            break;
+        default:
+            break;
+        }
+
+        return (new_board);
+    }
+    else
+    {
+        show_rules();
     }
 
-    return (new_board);
+    return {0, 0};
 };
 
 int main()
 {
     Game game{};
     game.board = menu();
-    game.snake = make_snake({game.board.width / 2, game.board.height / 2}, 6);
+    game.snake = make_snake({game.board.width / 2, game.board.height / 2}, 3);
     spawn_food(game);
+    spawn_modifier(game);
     // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
     // Ce mode raw est automatiquement désactivé à la fin du programme
     terminal_ctrl::RawModeGuard raw_mode{};
@@ -73,7 +89,18 @@ int main()
         }
 
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(200));
+
+        std::chrono::milliseconds speed{};
+        if (game.snake.modifier.name == "slow" && game.snake.modifier.isActive)
+        {
+            speed = std::chrono::milliseconds(game.snake.modifier.value);
+        }
+        else
+        {
+            speed = std::chrono::milliseconds(200);
+        };
+
+        std::this_thread::sleep_for(speed);
     }
 
     terminal_ctrl::restore_default_attributes();
@@ -81,3 +108,18 @@ int main()
     terminal_ctrl::set_cursor_visibility(true);
     terminal_ctrl::clear_screen();
 };
+
+void show_rules()
+{
+    std::cout << "LES REGLES DU SNAKE : " << std::endl;
+
+    std::cout << "Appuyer sur Entrer pour tourner au menu" << std::endl;
+
+    while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
+    {
+        if (*key == terminal_ctrl::KeyCode::KEY_ENTER)
+        {
+            menu();
+        }
+    }
+}

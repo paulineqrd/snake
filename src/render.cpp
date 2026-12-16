@@ -21,13 +21,22 @@ void render(Game const &game)
     
     grid[game.food.y + 1][game.food.x + 1] = '.';
 
+    grid[game.snake.modifier.position.y + 1][game.snake.modifier.position.x + 1] = game.snake.modifier.symbol;
+
     for (int i = 0; i < h; i++)
     {
         for (int j = 0; j < w; j++)
         {
             if (i == 0 || i == h - 1 || j == 0 || j == w - 1)
             {
-                grid[i][j] = '#';
+                if(game.snake.modifier.isActive && game.snake.modifier.name == "ghost")
+                {
+                    grid[i][j] = ' | ';
+                }
+                else
+                {
+                    grid[i][j] = '#';
+                }
             }
         }
     }

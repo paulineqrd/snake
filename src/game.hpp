@@ -15,6 +15,7 @@ struct Game
     Position food{};
 };
 
-void update(Game& game);
-void spawn_food(Game& game);
-void finish_game(Game const& game);
+void update(Game &game);
+void spawn_food(Game &game);
+void spawn_modifier(Game &game);
+void finish_game(Game const &game);

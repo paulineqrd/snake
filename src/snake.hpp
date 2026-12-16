@@ -1,5 +1,7 @@
 #include <vector>
 #include "position.hpp"
+#include <string>
+#include <chrono>
 #pragma once
 
 enum class Direction{
@@ -9,11 +11,24 @@ enum class Direction{
     Right
 };
 
+struct Modifier
+{
+    std::string name{};
+    Position position{};
+    char symbol{};
+    int value{};
+
+    int time{5000};
+    std::chrono::steady_clock::time_point endTime{};
+    bool isActive{false};
+};
+
 struct Snake
 {
     std::vector<Position> body;
     Direction direction;
     int score{0};
+    Modifier modifier{};
 };
 
 Snake make_snake(Position start, int initial_size);
@@ -22,4 +37,3 @@ Position next_head_position(Snake const& snake);
 void move_snake(Snake& snake, bool grow = false);
 bool collides_with_itself(Snake const& snake);
 void change_direction(Snake& snake, Direction new_direction);
-
