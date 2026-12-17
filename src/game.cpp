@@ -169,5 +169,10 @@ void finish_game(Game const &game)
 {
     terminal_ctrl::clear_screen();
     terminal_ctrl::set_cursor_position(1, 1);
-    std::cout << "Game Over! Votre score est : " << game.snake.score << std::endl;
+
+    std::cout << "******************************" << std::endl;
+    std::cout << "          GAME OVER           " << std::endl;
+    std::cout << "******************************" << std::endl;
+
+    std::cout << "\nVotre score : " << game.snake.score << std::endl;
 }

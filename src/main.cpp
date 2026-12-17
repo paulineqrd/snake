@@ -1,5 +1,6 @@
 #include <chrono>
 #include <iostream>
+#include <limits>
 #include <thread>
 #include <terminal_ctrl.hpp>
 
@@ -74,6 +75,11 @@ int main()
         std::cout << "Appuyez sur Echap pour quitter\n";
 
         update(game);
+        if (!game.running)
+        {
+            break;
+        }
+
         render(game);
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
@@ -104,14 +110,23 @@ int main()
     terminal_ctrl::restore_default_attributes();
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
-    terminal_ctrl::clear_screen();
+
+    if (!game.running)
+    {
+        finish_game(game);
+
+        std::cout << "\nAppuyez sur Entree pour quitter" << std::endl;
+
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cin.get();
+    }
 };
 
 void show_rules()
 {
     std::cout << "LES REGLES DU SNAKE : " << std::endl;
 
-    std::cout << "Appuyer sur Entrer pour tourner au menu" << std::endl;
+    std::cout << "Appuyer sur Entree pour retourner au menu" << std::endl;
 
     while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
     {
