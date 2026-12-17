@@ -4,6 +4,8 @@
 #include <chrono>
 #pragma once
 
+struct Board;
+
 enum class Direction{
     Up,
     Down,
@@ -34,6 +36,6 @@ struct Snake
 Snake make_snake(Position start, int initial_size);
 Position head(Snake const& snake);
 Position next_head_position(Snake const& snake);
-void move_snake(Snake& snake, bool grow = false);
+void move_snake(Snake& snake, Board const& board, bool grow = false);
 bool collides_with_itself(Snake const& snake);
 void change_direction(Snake& snake, Direction new_direction);

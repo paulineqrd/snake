@@ -18,7 +18,7 @@ void render(Game const &game)
     }
     Position const snake_head{head(game.snake)};
     grid[snake_head.y + 1][snake_head.x + 1] = 'O';
-    
+
     grid[game.food.y + 1][game.food.x + 1] = '.';
 
     grid[game.snake.modifier.position.y + 1][game.snake.modifier.position.x + 1] = game.snake.modifier.symbol;
@@ -29,9 +29,16 @@ void render(Game const &game)
         {
             if (i == 0 || i == h - 1 || j == 0 || j == w - 1)
             {
-                if(game.snake.modifier.isActive && game.snake.modifier.name == "ghost")
+                if (game.snake.modifier.isActive && game.snake.modifier.name == "ghost")
                 {
-                    grid[i][j] = ' | ';
+                    if (i == 0 || i == h - 1)
+                    {
+                        grid[i][j] = '-';
+                    }
+                    else
+                    {
+                        grid[i][j] = '|';
+                    }
                 }
                 else
                 {

@@ -1,5 +1,6 @@
 #include <iostream>
 #include "snake.hpp"
+#include "game.hpp"
 #include <terminal_ctrl.hpp>
 
 bool is_opposite(Direction a, Direction b)
@@ -43,9 +44,11 @@ Position next_head_position(Snake const &snake)
     return next;
 }
 
-void move_snake(Snake &snake, bool grow)
+void move_snake(Snake &snake, Board const &board, bool grow)
 {
-    std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()};
+    std::optional<terminal_ctrl::KeyCode> const key{
+        terminal_ctrl::get_key_non_blocking()};
+
     switch (key.value_or(terminal_ctrl::KeyCode::UNKNOWN))
     {
     case terminal_ctrl::KeyCode::KEY_UP:
@@ -64,9 +67,24 @@ void move_snake(Snake &snake, bool grow)
         break;
     }
 
-    Position const next{next_head_position(snake)};
+    Position next{next_head_position(snake)};
+    bool const ghost = snake.modifier.name == "ghost" && snake.modifier.isActive;
+    if (ghost)
+    {
+        if (next.x < 0)
+            next.x = board.width - 1;
 
-    if (grow && (snake.modifier.name != "freeze" && !snake.modifier.isActive))
+        if (next.x >= board.width)
+            next.x = 0;
+
+        if (next.y < 0)
+            next.y = board.height - 1;
+
+        if (next.y >= board.height)
+            next.y = 0;
+    }
+
+    if (grow && !(snake.modifier.name == "freeze" && snake.modifier.isActive))
     {
         snake.body.push_back(snake.body.back());
     }

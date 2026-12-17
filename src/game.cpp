@@ -20,16 +20,18 @@ void update(Game &game)
         spawn_modifier(game);
     }
 
-    Position const next{next_head_position(game.snake)};
+    Position next{next_head_position(game.snake)};
 
-    if (!is_inside(game.board, next) && !(game.snake.modifier.isActive && game.snake.modifier.name == "ghost"))
+    bool const ghost = game.snake.modifier.name == "ghost" && game.snake.modifier.isActive;
+
+    if (!ghost && !is_inside(game.board, next))
     {
         game.running = false;
         finish_game(game);
         return;
     }
 
-    if (collides_with_itself(game.snake))
+    if (collides_with_itself(game.snake) && !ghost)
     {
         game.running = false;
         finish_game(game);
@@ -41,7 +43,7 @@ void update(Game &game)
     bool const power = (next.x == game.snake.modifier.position.x &&
                         next.y == game.snake.modifier.position.y);
 
-    move_snake(game.snake, grow);
+    move_snake(game.snake, game.board, grow);
 
     if (grow)
     {
@@ -91,8 +93,7 @@ void spawn_food(Game &game)
 
 void random_modifier(Game &game)
 {
-    //int random_number = std::rand() % 3 + 1;
-    int random_number = 2;
+    int random_number = std::rand() % 3 + 1;
     Modifier modifier{};
 
     switch (random_number)
