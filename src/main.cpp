@@ -5,7 +5,7 @@
 
 #include "game.hpp"
 #include "render.hpp"
-#include "snake.cpp"
+#include "snake.hpp"
 
 void show_rules();
 
@@ -64,9 +64,7 @@ int main()
     // Cache le curseur pour éviter les clignotements pendant le redessin.
     terminal_ctrl::set_cursor_visibility(false);
 
-    bool running{true};
-
-    while (running)
+    while (game.running)
     {
         // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
@@ -84,7 +82,7 @@ int main()
         {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE)
             {
-                running = false;
+                game.running = false;
             }
         }
 

@@ -8,7 +8,7 @@
 
 bool is_inside(Board const &board, Position p)
 {
-    return p.x >= 0 && p.x <= board.width && p.y >= 0 && p.y <= board.height;
+    return p.x >= 0 && p.x < board.width && p.y >= 0 && p.y < board.height;
 }
 
 void update(Game &game)
@@ -20,9 +20,27 @@ void update(Game &game)
         spawn_modifier(game);
     }
 
-    Position next{next_head_position(game.snake)};
+    handle_snake_input(game.snake);
 
-    bool const ghost = game.snake.modifier.name == "ghost" && game.snake.modifier.isActive;
+    bool const ghost = game.snake.modifier.name == "ghost" &&
+                       game.snake.modifier.isActive;
+
+    Position next = next_head_position(game.snake);
+
+    if (ghost)
+    {
+        if (next.x < 0)
+            next.x = game.board.width - 1;
+
+        if (next.x >= game.board.width)
+            next.x = 0;
+
+        if (next.y < 0)
+            next.y = game.board.height - 1;
+
+        if (next.y >= game.board.height)
+            next.y = 0;
+    }
 
     if (!ghost && !is_inside(game.board, next))
     {
@@ -31,19 +49,20 @@ void update(Game &game)
         return;
     }
 
-    if (collides_with_itself(game.snake) && !ghost)
-    {
-        game.running = false;
-        finish_game(game);
-        return;
-    }
-
-    bool const grow = (next.x == game.food.x && next.y == game.food.y);
+    bool const grow = (next.x == game.food.x &&
+                       next.y == game.food.y);
 
     bool const power = (next.x == game.snake.modifier.position.x &&
                         next.y == game.snake.modifier.position.y);
 
     move_snake(game.snake, game.board, grow);
+
+    if (!ghost && collides_with_itself(game.snake))
+    {
+        game.running = false;
+        finish_game(game);
+        return;
+    }
 
     if (grow)
     {

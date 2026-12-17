@@ -37,5 +37,6 @@ Snake make_snake(Position start, int initial_size);
 Position head(Snake const& snake);
 Position next_head_position(Snake const& snake);
 void move_snake(Snake& snake, Board const& board, bool grow = false);
+void handle_snake_input(Snake &snake);
 bool collides_with_itself(Snake const& snake);
 void change_direction(Snake& snake, Direction new_direction);

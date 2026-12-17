@@ -46,29 +46,11 @@ Position next_head_position(Snake const &snake)
 
 void move_snake(Snake &snake, Board const &board, bool grow)
 {
-    std::optional<terminal_ctrl::KeyCode> const key{
-        terminal_ctrl::get_key_non_blocking()};
+    Position next = next_head_position(snake);
 
-    switch (key.value_or(terminal_ctrl::KeyCode::UNKNOWN))
-    {
-    case terminal_ctrl::KeyCode::KEY_UP:
-        change_direction(snake, Direction::Up);
-        break;
-    case terminal_ctrl::KeyCode::KEY_DOWN:
-        change_direction(snake, Direction::Down);
-        break;
-    case terminal_ctrl::KeyCode::KEY_LEFT:
-        change_direction(snake, Direction::Left);
-        break;
-    case terminal_ctrl::KeyCode::KEY_RIGHT:
-        change_direction(snake, Direction::Right);
-        break;
-    default:
-        break;
-    }
+    bool const ghost = snake.modifier.name == "ghost" &&
+                       snake.modifier.isActive;
 
-    Position next{next_head_position(snake)};
-    bool const ghost = snake.modifier.name == "ghost" && snake.modifier.isActive;
     if (ghost)
     {
         if (next.x < 0)
@@ -94,6 +76,34 @@ void move_snake(Snake &snake, Board const &board, bool grow)
         snake.body[i] = snake.body[i - 1];
     }
     snake.body[0] = next;
+}
+
+void handle_snake_input(Snake &snake)
+{
+    std::optional<terminal_ctrl::KeyCode> const key{
+        terminal_ctrl::get_key_non_blocking()};
+
+    switch (key.value_or(terminal_ctrl::KeyCode::UNKNOWN))
+    {
+    case terminal_ctrl::KeyCode::KEY_UP:
+        change_direction(snake, Direction::Up);
+        break;
+
+    case terminal_ctrl::KeyCode::KEY_DOWN:
+        change_direction(snake, Direction::Down);
+        break;
+
+    case terminal_ctrl::KeyCode::KEY_LEFT:
+        change_direction(snake, Direction::Left);
+        break;
+
+    case terminal_ctrl::KeyCode::KEY_RIGHT:
+        change_direction(snake, Direction::Right);
+        break;
+
+    default:
+        break;
+    }
 }
 
 bool collides_with_itself(Snake const &snake)

@@ -17,6 +17,7 @@ add_executable(snake
     src/main.cpp
     src/game.cpp
     src/render.cpp
+    src/snake.cpp
 )
 
 target_compile_features(snake PRIVATE cxx_std_20)
