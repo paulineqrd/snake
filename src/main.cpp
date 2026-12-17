@@ -12,43 +12,54 @@ void show_rules();
 
 Board menu()
 {
-    std::cout << "Bienvenue dans le jeu du Snake\nQue voulez-vous faire ?" << std::endl;
-    std::cout << "1. JOUER\n2. Lire les regles" << std::endl;
-    int choice{1};
-    std::cin >> choice;
-
-    if (choice == 1)
+    while (true)
     {
-        std::cout << "Choisissez la taille du plateau :\n1. Petit (15x15)\n2. Moyen (20x20)\n3. Grand (30x20)" << std::endl;
-        int grid_size{0};
-        // TODO : FAIRE VERIF POUR ENTREE
-        std::cin >> grid_size;
+        std::cout << "\nBienvenue dans le jeu du Snake\nQue voulez-vous faire ?" << std::endl;
+        std::cout << "1. JOUER\n2. Lire les regles" << std::endl;
 
-        Board new_board{};
-        switch (grid_size)
+        int choice{1};
+        std::cin >> choice;
+
+        if (choice == 1)
         {
-        case 1:
-            new_board = {15, 15};
-            break;
-        case 2:
-            new_board = {20, 20};
-            break;
-        case 3:
-            new_board = {30, 20};
-            break;
-        default:
-            break;
+            std::cout << "Choisissez la taille du plateau :\n"
+                      << "1. Petit (15x15)\n"
+                      << "2. Moyen (20x20)\n"
+                      << "3. Grand (30x20)" << std::endl;
+
+            int grid_size{0};
+            std::cin >> grid_size;
+
+            Board new_board{};
+
+            switch (grid_size)
+            {
+            case 1:
+                new_board = {15, 15};
+                break;
+            case 2:
+                new_board = {20, 20};
+                break;
+            case 3:
+                new_board = {30, 20};
+                break;
+            default:
+                std::cout << "Choix invalide." << std::endl;
+                continue;
+            }
+
+            return new_board;
         }
-
-        return (new_board);
+        else if (choice == 2)
+        {
+            show_rules();
+        }
+        else
+        {
+            std::cout << "Choix invalide." << std::endl;
+        }
     }
-    else
-    {
-        show_rules();
-    }
-
-    return {0, 0};
-};
+}
 
 int main()
 {
@@ -124,15 +135,20 @@ int main()
 
 void show_rules()
 {
-    std::cout << "LES REGLES DU SNAKE : " << std::endl;
+    std::cout << "\n********* REGLES DU SNAKE *********" << std::endl;
 
-    std::cout << "Appuyer sur Entree pour retourner au menu" << std::endl;
+    std::cout << "\nOBJECTIF :" << std::endl;
+    std::cout << "- Manger les nourritures pour gagner des points." << std::endl;
+    std::cout << "- Chaque nourriture rapporte 10 points." << std::endl;
+    std::cout << "- Evitez les murs et votre propre corps." << std::endl;
+    
+    std::cout << "\nMODIFICATEURS :" << std::endl;
+    std::cout << "- x : Freeze (empeche le serpent de grandir)." << std::endl;
+    std::cout << "- ^ : Ghost (permet de traverser les murs et son corps)." << std::endl;
+    std::cout << "- ~ : Slow (ralentit le serpent)." << std::endl;
 
-    while (std::optional<terminal_ctrl::KeyCode> const key{terminal_ctrl::get_key_non_blocking()})
-    {
-        if (*key == terminal_ctrl::KeyCode::KEY_ENTER)
-        {
-            menu();
-        }
-    }
+    std::cout << "\nAppuyez sur Entree pour retourner au menu." << std::endl;
+
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    std::cin.get();
 }
